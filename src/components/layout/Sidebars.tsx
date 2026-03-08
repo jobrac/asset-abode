@@ -3,7 +3,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import {
   LayoutDashboard, Package, FolderTree, ListChecks, Sliders,
-  Image, Radio, Settings, Users, Key, ChevronLeft, Shield, ScrollText,
+  Image, Radio, Settings, Users, Key, ChevronLeft, Shield, ScrollText, ClipboardList,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
@@ -29,6 +29,7 @@ export function WorkspaceSidebar() {
     { label: 'Options', icon: Sliders, path: `${base}/options` },
     { label: 'Attributes', icon: ListChecks, path: `${base}/attributes` },
     { label: 'Media', icon: Image, path: `${base}/media` },
+    { label: 'Jobs', icon: ClipboardList, path: `${base}/jobs` },
     { label: 'Channels', icon: Radio, path: `${base}/channels` },
   ];
 

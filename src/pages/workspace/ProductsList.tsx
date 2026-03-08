@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
-import { Plus, Search, MoreHorizontal, LayoutGrid, List, Pencil, Copy, Trash2 } from 'lucide-react';
+import { Plus, Search, MoreHorizontal, LayoutGrid, List, Pencil, Copy, Trash2, Upload } from 'lucide-react';
 
 const statusColors: Record<string, string> = {
   active: 'bg-success/10 text-success border-success/20',
@@ -39,9 +39,14 @@ export default function ProductsList() {
           <h1 className="text-xl font-semibold">Products</h1>
           <p className="text-sm text-muted-foreground mt-0.5">{mockProducts.length} products</p>
         </div>
-        <Button size="sm" onClick={() => navigate(`/w/${slug}/products/new`)}>
-          <Plus className="h-4 w-4 mr-1.5" />Add Product
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button size="sm" variant="outline" onClick={() => navigate(`/w/${slug}/products/import`)}>
+            <Upload className="h-4 w-4 mr-1.5" />Import CSV
+          </Button>
+          <Button size="sm" onClick={() => navigate(`/w/${slug}/products/new`)}>
+            <Plus className="h-4 w-4 mr-1.5" />Add Product
+          </Button>
+        </div>
       </div>
 
       <div className="flex items-center gap-3 mb-4">
