@@ -2,47 +2,81 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Bell, Search, Building2 } from 'lucide-react';
+import { Bell, Search, Building2, ChevronDown, ArrowLeftRight, Home } from 'lucide-react';
 
 export function TopBar() {
-  const { user, workspaces, currentWorkspace, setCurrentWorkspace, logout } = useAuth();
+  const { user, account, workspaces, currentWorkspace, setCurrentWorkspace, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const isAccountRoute = location.pathname.startsWith('/account');
 
   return (
     <header className="h-12 border-b flex items-center justify-between px-4 bg-card shrink-0">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
         {!isAccountRoute && currentWorkspace && (
-          <Select
-            value={currentWorkspace.id}
-            onValueChange={(val) => {
-              const ws = workspaces.find(w => w.id === val);
-              if (ws) {
-                setCurrentWorkspace(ws);
-                navigate(`/w/${ws.slug}`);
-              }
-            }}
-          >
-            <SelectTrigger className="w-[180px] h-8 text-sm">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {workspaces.map(ws => (
-                <SelectItem key={ws.id} value={ws.id}>
-                  {ws.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <>
+            {/* Account home link */}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-8 gap-1.5 text-muted-foreground hover:text-foreground"
+              onClick={() => navigate('/account')}
+            >
+              <Home className="h-3.5 w-3.5" />
+              <span className="text-xs hidden sm:inline">{account?.name || 'Home'}</span>
+            </Button>
+
+            <span className="text-border">/</span>
+
+            {/* Workspace switcher */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="h-8 gap-2 font-medium">
+                  <div className="h-5 w-5 rounded bg-primary/10 text-primary flex items-center justify-center text-[10px] font-bold">
+                    {currentWorkspace.name.charAt(0).toUpperCase()}
+                  </div>
+                  <span className="max-w-[140px] truncate">{currentWorkspace.name}</span>
+                  <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                <div className="px-2 py-1.5 text-xs text-muted-foreground font-medium">Switch workspace</div>
+                <DropdownMenuSeparator />
+                {workspaces.map(ws => (
+                  <DropdownMenuItem
+                    key={ws.id}
+                    onClick={() => {
+                      setCurrentWorkspace(ws);
+                      navigate(`/w/${ws.slug}`);
+                    }}
+                    className="gap-2"
+                  >
+                    <div className="h-5 w-5 rounded bg-primary/10 text-primary flex items-center justify-center text-[10px] font-bold shrink-0">
+                      {ws.name.charAt(0).toUpperCase()}
+                    </div>
+                    <span className="truncate">{ws.name}</span>
+                    {ws.id === currentWorkspace.id && (
+                      <span className="ml-auto text-xs text-primary">●</span>
+                    )}
+                  </DropdownMenuItem>
+                ))}
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => navigate('/account/workspaces')} className="gap-2 text-muted-foreground">
+                  <ArrowLeftRight className="h-3.5 w-3.5" />
+                  Manage workspaces
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </>
         )}
         {isAccountRoute && (
-          <div className="flex items-center gap-2 text-sm font-medium">
-            <Building2 className="h-4 w-4" />
-            Account Settings
+          <div className="flex items-center gap-2">
+            <div className="h-6 w-6 rounded bg-primary flex items-center justify-center text-primary-foreground text-xs font-bold">
+              {account?.name?.charAt(0) || 'O'}
+            </div>
+            <span className="text-sm font-semibold">{account?.name || 'Organization'}</span>
           </div>
         )}
       </div>
@@ -76,7 +110,8 @@ export function TopBar() {
             </div>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => navigate('/account')}>
-              Account Settings
+              <Building2 className="h-3.5 w-3.5 mr-2" />
+              Organization
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => { logout(); navigate('/login'); }}>
