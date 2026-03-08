@@ -33,6 +33,8 @@ import RolesPage from "@/pages/workspace/RolesPage";
 import ApiKeysPage from "@/pages/workspace/ApiKeysPage";
 import AuditLogPage from "@/pages/workspace/AuditLogPage";
 import WorkspaceSettings from "@/pages/workspace/WorkspaceSettings";
+import JobsPage from "@/pages/workspace/JobsPage";
+import ProductImport from "@/pages/workspace/ProductImport";
 
 import NotFound from "./pages/NotFound";
 
