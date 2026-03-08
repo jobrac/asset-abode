@@ -58,7 +58,7 @@ export default function ProductDetail() {
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm">Duplicate</Button>
-          <Button variant="destructive" size="sm" variant="outline">Delete</Button>
+          <Button variant="outline" size="sm" className="text-destructive border-destructive/30 hover:bg-destructive/10">Delete</Button>
           <Button size="sm">Save</Button>
         </div>
       </div>
