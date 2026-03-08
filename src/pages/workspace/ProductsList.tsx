@@ -6,9 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Plus, Search, MoreHorizontal, LayoutGrid, List } from 'lucide-react';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import { Plus, Search, MoreHorizontal, LayoutGrid, List, Pencil, Copy, Trash2 } from 'lucide-react';
 
 const statusColors: Record<string, string> = {
   active: 'bg-success/10 text-success border-success/20',
@@ -23,6 +24,7 @@ export default function ProductsList() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [view, setView] = useState<'table' | 'grid'>('table');
+  const [deletingProduct, setDeletingProduct] = useState<typeof mockProducts[0] | null>(null);
 
   const filtered = mockProducts.filter(p => {
     const matchSearch = p.name.toLowerCase().includes(search.toLowerCase()) || p.sku.toLowerCase().includes(search.toLowerCase());
@@ -62,12 +64,27 @@ export default function ProductsList() {
         </div>
       </div>
 
+      {/* Delete confirmation */}
+      <AlertDialog open={!!deletingProduct} onOpenChange={open => { if (!open) setDeletingProduct(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete "{deletingProduct?.name}"?</AlertDialogTitle>
+            <AlertDialogDescription>This will permanently delete the product and all its variants. This cannot be undone.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90" onClick={() => setDeletingProduct(null)}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <div className="border rounded-lg">
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>Name</TableHead>
               <TableHead>SKU</TableHead>
+              <TableHead>Type</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Category</TableHead>
               <TableHead>Variants</TableHead>
@@ -80,6 +97,7 @@ export default function ProductsList() {
               <TableRow key={p.id} className="cursor-pointer" onClick={() => navigate(`/w/${slug}/products/${p.id}`)}>
                 <TableCell className="font-medium">{p.name}</TableCell>
                 <TableCell className="font-mono text-xs text-muted-foreground">{p.sku}</TableCell>
+                <TableCell><Badge variant="secondary" className="text-xs capitalize">{p.type}</Badge></TableCell>
                 <TableCell>
                   <Badge variant="outline" className={statusColors[p.status] + ' capitalize text-xs'}>{p.status}</Badge>
                 </TableCell>
@@ -92,9 +110,16 @@ export default function ProductsList() {
                       <Button variant="ghost" size="icon" className="h-8 w-8"><MoreHorizontal className="h-4 w-4" /></Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
-                      <DropdownMenuItem>Duplicate</DropdownMenuItem>
-                      <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                      <DropdownMenuItem onClick={e => { e.stopPropagation(); navigate(`/w/${slug}/products/${p.id}`); }}>
+                        <Pencil className="h-3.5 w-3.5 mr-2" />Edit
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={e => e.stopPropagation()}>
+                        <Copy className="h-3.5 w-3.5 mr-2" />Duplicate
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem className="text-destructive" onClick={e => { e.stopPropagation(); setDeletingProduct(p); }}>
+                        <Trash2 className="h-3.5 w-3.5 mr-2" />Delete
+                      </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>

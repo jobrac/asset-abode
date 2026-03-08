@@ -33,7 +33,16 @@ export interface Product {
   variants: number;
   updatedAt: string;
   price?: number;
+  compareAtPrice?: number;
+  costPrice?: number;
   description?: string;
+  shortDescription?: string;
+  tags?: string[];
+  media?: string[];
+  weight?: number;
+  isDigital?: boolean;
+  digitalFileUrl?: string;
+  downloadLimit?: number;
 }
 
 export interface Category {
@@ -42,6 +51,14 @@ export interface Category {
   slug: string;
   children?: Category[];
   productCount: number;
+  parentId?: string;
+}
+
+export interface ProductOption {
+  id: string;
+  name: string;
+  values: string[];
+  position: number;
 }
 
 export interface AttributeGroup {
@@ -57,6 +74,7 @@ export interface Attribute {
   required: boolean;
   group: string;
   displayOrder: number;
+  options?: string[];
 }
 
 export interface Member {
@@ -96,6 +114,14 @@ export interface MediaAsset {
   uploadedAt: string;
 }
 
+export interface Role {
+  id: string;
+  name: string;
+  description: string;
+  permissions: string[];
+  isSystem: boolean;
+}
+
 export const mockUser: User = {
   id: '1',
   email: 'alex@acme.com',
@@ -115,11 +141,11 @@ export const mockWorkspaces: Workspace[] = [
 ];
 
 export const mockProducts: Product[] = [
-  { id: '1', name: 'Classic Cotton T-Shirt', slug: 'classic-cotton-t-shirt', sku: 'TSH-001', status: 'active', type: 'variable', category: 'Apparel', variants: 12, updatedAt: '2026-03-07', price: 29.99, description: 'A comfortable everyday cotton t-shirt available in multiple colors and sizes.' },
-  { id: '2', name: 'Wireless Bluetooth Headphones', slug: 'wireless-bluetooth-headphones', sku: 'AUD-042', status: 'active', type: 'simple', category: 'Electronics', variants: 0, updatedAt: '2026-03-06', price: 89.99 },
+  { id: '1', name: 'Classic Cotton T-Shirt', slug: 'classic-cotton-t-shirt', sku: 'TSH-001', status: 'active', type: 'variable', category: 'Apparel', variants: 12, updatedAt: '2026-03-07', price: 29.99, compareAtPrice: 39.99, costPrice: 12.00, description: 'A comfortable everyday cotton t-shirt available in multiple colors and sizes.', tags: ['cotton', 'basic', 'summer'], media: ['1', '2'] },
+  { id: '2', name: 'Wireless Bluetooth Headphones', slug: 'wireless-bluetooth-headphones', sku: 'AUD-042', status: 'active', type: 'simple', category: 'Electronics', variants: 0, updatedAt: '2026-03-06', price: 89.99, costPrice: 35.00, weight: 0.25 },
   { id: '3', name: 'Organic Hand Cream', slug: 'organic-hand-cream', sku: 'BEA-107', status: 'draft', type: 'simple', category: 'Beauty', variants: 0, updatedAt: '2026-03-05', price: 14.99 },
-  { id: '4', name: 'Running Shoes Pro', slug: 'running-shoes-pro', sku: 'SHO-023', status: 'active', type: 'variable', category: 'Footwear', variants: 18, updatedAt: '2026-03-04', price: 129.99 },
-  { id: '5', name: 'Digital Photography Course', slug: 'digital-photography-course', sku: 'DIG-001', status: 'active', type: 'digital', category: 'Education', variants: 0, updatedAt: '2026-03-03', price: 49.99 },
+  { id: '4', name: 'Running Shoes Pro', slug: 'running-shoes-pro', sku: 'SHO-023', status: 'active', type: 'variable', category: 'Footwear', variants: 18, updatedAt: '2026-03-04', price: 129.99, compareAtPrice: 159.99, costPrice: 55.00 },
+  { id: '5', name: 'Digital Photography Course', slug: 'digital-photography-course', sku: 'DIG-001', status: 'active', type: 'digital', category: 'Education', variants: 0, updatedAt: '2026-03-03', price: 49.99, isDigital: true, digitalFileUrl: 'https://example.com/course.zip', downloadLimit: 3 },
   { id: '6', name: 'Leather Wallet', slug: 'leather-wallet', sku: 'ACC-055', status: 'archived', type: 'simple', category: 'Accessories', variants: 0, updatedAt: '2026-02-28', price: 39.99 },
   { id: '7', name: 'Yoga Mat Premium', slug: 'yoga-mat-premium', sku: 'FIT-012', status: 'draft', type: 'simple', category: 'Fitness', variants: 0, updatedAt: '2026-03-01', price: 59.99 },
   { id: '8', name: 'Smart Watch Band', slug: 'smart-watch-band', sku: 'ACC-089', status: 'active', type: 'variable', category: 'Accessories', variants: 6, updatedAt: '2026-03-07', price: 24.99 },
@@ -153,13 +179,20 @@ export const mockCategories: Category[] = [
   { id: '6', name: 'Fitness', slug: 'fitness', productCount: 34 },
 ];
 
+export const mockProductOptions: ProductOption[] = [
+  { id: 'opt1', name: 'Size', values: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], position: 1 },
+  { id: 'opt2', name: 'Color', values: ['Black', 'White', 'Navy', 'Red', 'Green', 'Gray'], position: 2 },
+  { id: 'opt3', name: 'Material', values: ['Cotton', 'Polyester', 'Linen', 'Silk', 'Wool'], position: 3 },
+  { id: 'opt4', name: 'Style', values: ['Regular', 'Slim Fit', 'Relaxed'], position: 4 },
+];
+
 export const mockAttributeGroups: AttributeGroup[] = [
   {
     id: '1', name: 'Specifications',
     attributes: [
       { id: 'a1', name: 'Weight', type: 'number', required: false, group: 'Specifications', displayOrder: 1 },
       { id: 'a2', name: 'Dimensions', type: 'text', required: false, group: 'Specifications', displayOrder: 2 },
-      { id: 'a3', name: 'Material', type: 'select', required: true, group: 'Specifications', displayOrder: 3 },
+      { id: 'a3', name: 'Material', type: 'select', required: true, group: 'Specifications', displayOrder: 3, options: ['Cotton', 'Polyester', 'Leather'] },
     ],
   },
   {
@@ -167,7 +200,7 @@ export const mockAttributeGroups: AttributeGroup[] = [
     attributes: [
       { id: 'a4', name: 'Shipping Weight', type: 'number', required: true, group: 'Shipping', displayOrder: 1 },
       { id: 'a5', name: 'Fragile', type: 'boolean', required: false, group: 'Shipping', displayOrder: 2 },
-      { id: 'a6', name: 'Country of Origin', type: 'select', required: true, group: 'Shipping', displayOrder: 3 },
+      { id: 'a6', name: 'Country of Origin', type: 'select', required: true, group: 'Shipping', displayOrder: 3, options: ['USA', 'China', 'India', 'Vietnam'] },
     ],
   },
   {
@@ -218,4 +251,19 @@ export const mockMediaAssets: MediaAsset[] = [
   { id: '6', name: 'wallet-detail.jpg', url: '/placeholder.svg', type: 'image/jpeg', size: '2.0 MB', uploadedAt: '2026-03-02' },
   { id: '7', name: 'yoga-mat-top.png', url: '/placeholder.svg', type: 'image/png', size: '1.5 MB', uploadedAt: '2026-03-01' },
   { id: '8', name: 'watch-band-colors.jpg', url: '/placeholder.svg', type: 'image/jpeg', size: '2.8 MB', uploadedAt: '2026-02-28' },
+];
+
+export const accountRoles: Role[] = [
+  { id: 'ar1', name: 'Account Owner', description: 'Full access to everything including billing and account deletion', permissions: ['*'], isSystem: true },
+  { id: 'ar2', name: 'Account Admin', description: 'Can manage members, workspaces, and billing', permissions: ['workspaces.*', 'members.*', 'billing.read'], isSystem: true },
+  { id: 'ar3', name: 'Account Member', description: 'Can access assigned workspaces', permissions: ['workspaces.read'], isSystem: true },
+];
+
+export const workspaceRoles: Role[] = [
+  { id: 'wr1', name: 'Owner', description: 'Full workspace access including settings and deletion', permissions: ['*'], isSystem: true },
+  { id: 'wr2', name: 'Admin', description: 'Manage workspace members, settings, and all resources', permissions: ['products.*', 'categories.*', 'media.*', 'members.*', 'settings.*'], isSystem: true },
+  { id: 'wr3', name: 'Editor', description: 'Create and edit products, categories, and media', permissions: ['products.create', 'products.update', 'categories.*', 'media.*'], isSystem: true },
+  { id: 'wr4', name: 'Contributor', description: 'Create draft products, upload media', permissions: ['products.create', 'media.upload'], isSystem: true },
+  { id: 'wr5', name: 'Viewer', description: 'Read-only access to all resources', permissions: ['products.read', 'categories.read', 'media.read'], isSystem: true },
+  { id: 'wr6', name: 'Publisher', description: 'Can publish and unpublish products', permissions: ['products.read', 'products.publish', 'channels.*'], isSystem: true },
 ];

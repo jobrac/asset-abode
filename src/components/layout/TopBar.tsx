@@ -17,7 +17,6 @@ export function TopBar() {
       <div className="flex items-center gap-2">
         {!isAccountRoute && currentWorkspace && (
           <>
-            {/* Account home link */}
             <Button
               variant="ghost"
               size="sm"
@@ -30,7 +29,6 @@ export function TopBar() {
 
             <span className="text-border">/</span>
 
-            {/* Workspace switcher */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" className="h-8 gap-2 font-medium">
@@ -74,9 +72,9 @@ export function TopBar() {
         {isAccountRoute && (
           <div className="flex items-center gap-2">
             <div className="h-6 w-6 rounded bg-primary flex items-center justify-center text-primary-foreground text-xs font-bold">
-              {account?.name?.charAt(0) || 'O'}
+              {account?.name?.charAt(0) || 'A'}
             </div>
-            <span className="text-sm font-semibold">{account?.name || 'Organization'}</span>
+            <span className="text-sm font-semibold">{account?.name || 'Admin Console'}</span>
           </div>
         )}
       </div>
@@ -111,7 +109,7 @@ export function TopBar() {
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => navigate('/account')}>
               <Building2 className="h-3.5 w-3.5 mr-2" />
-              Organization
+              Admin Console
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => { logout(); navigate('/login'); }}>
