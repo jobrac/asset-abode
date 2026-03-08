@@ -17,18 +17,21 @@ import OnboardingWorkspace from "@/pages/onboarding/OnboardingWorkspace";
 import AccountWorkspaces from "@/pages/account/AccountWorkspaces";
 import AccountMembers from "@/pages/account/AccountMembers";
 import AccountBilling from "@/pages/account/AccountBilling";
-import AccountAudit from "@/pages/account/AccountAudit";
+import AccountRoles from "@/pages/account/AccountRoles";
 
 import WorkspaceDashboard from "@/pages/workspace/WorkspaceDashboard";
 import ProductsList from "@/pages/workspace/ProductsList";
 import ProductCreate from "@/pages/workspace/ProductCreate";
 import ProductDetail from "@/pages/workspace/ProductDetail";
 import CategoriesPage from "@/pages/workspace/CategoriesPage";
+import OptionsPage from "@/pages/workspace/OptionsPage";
 import AttributesPage from "@/pages/workspace/AttributesPage";
 import MediaPage from "@/pages/workspace/MediaPage";
 import ChannelsPage from "@/pages/workspace/ChannelsPage";
 import WorkspaceMembers from "@/pages/workspace/WorkspaceMembers";
+import RolesPage from "@/pages/workspace/RolesPage";
 import ApiKeysPage from "@/pages/workspace/ApiKeysPage";
+import AuditLogPage from "@/pages/workspace/AuditLogPage";
 import WorkspaceSettings from "@/pages/workspace/WorkspaceSettings";
 
 import NotFound from "./pages/NotFound";
@@ -58,8 +61,8 @@ const App = () => (
               <Route index element={<AccountWorkspaces />} />
               <Route path="workspaces" element={<AccountWorkspaces />} />
               <Route path="members" element={<AccountMembers />} />
+              <Route path="roles" element={<AccountRoles />} />
               <Route path="billing" element={<AccountBilling />} />
-              <Route path="audit" element={<AccountAudit />} />
             </Route>
 
             {/* Workspace Dashboard */}
@@ -69,12 +72,15 @@ const App = () => (
               <Route path="products/new" element={<ProductCreate />} />
               <Route path="products/:id" element={<ProductDetail />} />
               <Route path="categories" element={<CategoriesPage />} />
+              <Route path="options" element={<OptionsPage />} />
               <Route path="attributes" element={<AttributesPage />} />
               <Route path="media" element={<MediaPage />} />
               <Route path="channels" element={<ChannelsPage />} />
               <Route path="settings" element={<WorkspaceSettings />} />
               <Route path="settings/members" element={<WorkspaceMembers />} />
+              <Route path="settings/roles" element={<RolesPage />} />
               <Route path="settings/api-keys" element={<ApiKeysPage />} />
+              <Route path="settings/audit" element={<AuditLogPage />} />
             </Route>
 
             {/* Root redirect */}

@@ -2,8 +2,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import {
-  LayoutDashboard, Package, FolderTree, ListChecks,
-  Image, Radio, Settings, Users, Key, ChevronLeft,
+  LayoutDashboard, Package, FolderTree, ListChecks, Sliders,
+  Image, Radio, Settings, Users, Key, ChevronLeft, Shield, ScrollText,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
@@ -26,6 +26,7 @@ export function WorkspaceSidebar() {
     { label: 'Dashboard', icon: LayoutDashboard, path: base },
     { label: 'Products', icon: Package, path: `${base}/products` },
     { label: 'Categories', icon: FolderTree, path: `${base}/categories` },
+    { label: 'Options', icon: Sliders, path: `${base}/options` },
     { label: 'Attributes', icon: ListChecks, path: `${base}/attributes` },
     { label: 'Media', icon: Image, path: `${base}/media` },
     { label: 'Channels', icon: Radio, path: `${base}/channels` },
@@ -33,7 +34,9 @@ export function WorkspaceSidebar() {
 
   const settingsNav: NavItem[] = [
     { label: 'Members', icon: Users, path: `${base}/settings/members` },
+    { label: 'Roles', icon: Shield, path: `${base}/settings/roles` },
     { label: 'API Keys', icon: Key, path: `${base}/settings/api-keys` },
+    { label: 'Audit Log', icon: ScrollText, path: `${base}/settings/audit` },
     { label: 'Settings', icon: Settings, path: `${base}/settings` },
   ];
 
@@ -118,8 +121,8 @@ export function AccountSidebar() {
   const nav: NavItem[] = [
     { label: 'Workspaces', icon: LayoutDashboard, path: '/account' },
     { label: 'Members', icon: Users, path: '/account/members' },
+    { label: 'Roles', icon: Shield, path: '/account/roles' },
     { label: 'Billing', icon: Settings, path: '/account/billing' },
-    { label: 'Audit Log', icon: ListChecks, path: '/account/audit' },
   ];
 
   const isActive = (path: string) => {
