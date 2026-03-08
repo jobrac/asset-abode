@@ -72,11 +72,13 @@ const App = () => (
               <Route index element={<WorkspaceDashboard />} />
               <Route path="products" element={<ProductsList />} />
               <Route path="products/new" element={<ProductCreate />} />
+              <Route path="products/import" element={<ProductImport />} />
               <Route path="products/:id" element={<ProductDetail />} />
               <Route path="categories" element={<CategoriesPage />} />
               <Route path="options" element={<OptionsPage />} />
               <Route path="attributes" element={<AttributesPage />} />
               <Route path="media" element={<MediaPage />} />
+              <Route path="jobs" element={<JobsPage />} />
               <Route path="channels" element={<ChannelsPage />} />
               <Route path="settings" element={<WorkspaceSettings />} />
               <Route path="settings/members" element={<WorkspaceMembers />} />

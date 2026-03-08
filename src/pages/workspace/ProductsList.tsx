@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
-import { Plus, Search, MoreHorizontal, LayoutGrid, List, Pencil, Copy, Trash2 } from 'lucide-react';
+import { Plus, Search, MoreHorizontal, LayoutGrid, List, Pencil, Copy, Trash2, Upload } from 'lucide-react';
 
 const statusColors: Record<string, string> = {
   active: 'bg-success/10 text-success border-success/20',
